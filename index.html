@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gagan Tantra - AI-Powered Agriculture Solutions</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars-overlay"></div>
+    
+    <!-- Top Hackathon Header -->
+    <header class="hackathon-header">
+        <div class="header-logo-section">
+            <div class="logo-group">
+                <span class="isro-text">इसरो | isro</span>
+                <span class="divider">|</span>
+                <span class="h2s-text">H2S</span>
+            </div>
+            <div class="team-badge">
+                <span class="badge-label" data-translate="team_label">Team:</span>
+                <span class="badge-value">Gagan Tantra</span>
+            </div>
+        </div>
+        <div class="hackathon-title-group">
+            <h1 data-translate="header_title">BHARATIYA ANTARIKSH HACKATHON 2026</h1>
+            <p class="subtitle" data-translate="header_subtitle">AI-Powered Agriculture Solutions — Zero-Shot Hyper-Local Crop Survival Assistant</p>
+        </div>
+        <div class="header-right-actions">
+            <!-- Global Dashboard Language Toggle -->
+            <div class="global-language-selector">
+                <i class="fa-solid fa-language"></i>
+                <select id="web-lang-select">
+                    <option value="en">English (EN)</option>
+                    <option value="hi">हिंदी (HI)</option>
+                    <option value="mr">मराठी (MR)</option>
+                </select>
+            </div>
+            <div class="leader-info">
+                <span class="leader-label" data-translate="leader_label">Leader:</span>
+                <span class="leader-name">Pratik Bangadkar</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- LEFT: Farmer Mobile App Simulator -->
+        <section class="phone-simulator-section">
+            <div class="section-title-tag">
+                <i class="fa-solid fa-mobile-screen-button"></i> <span data-translate="phone_section_tag">Farmer Client App</span>
+            </div>
+            <div class="phone-frame">
+                <div class="phone-camera-notch"></div>
+                <div class="phone-speaker"></div>
+                
+                <div class="phone-screen">
+                    <div class="phone-status-bar">
+                        <span class="status-time" id="live-phone-time">17:41</span>
+                        <div class="status-icons">
+                            <i class="fa-solid fa-signal"></i>
+                            <i class="fa-solid fa-wifi"></i>
+                            <i class="fa-solid fa-battery-three-quarters"></i>
+                        </div>
+                    </div>
+
+                    <div class="phone-app-header">
+                        <div class="app-branding">
+                            <i class="fa-solid fa-seedling brand-icon"></i>
+                            <span data-translate="app_title">Gagan Krishi</span>
+                        </div>
+                        <div class="language-dropdown">
+                            <!-- Swaps layout local language -->
+                            <select id="app-lang-select">
+                                <option value="en">English</option>
+                                <option value="hi">हिंदी</option>
+                                <option value="mr">मराठी</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="phone-screen-content" id="phone-screen-container">
+                        
+                        <!-- 1. HOME SCREEN -->
+                        <div class="phone-screen-view active" id="screen-home">
+                            <div class="location-weather-card">
+                                <div class="location-info">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <div>
+                                        <h4 class="loc-name" data-translate="phone_location">Nagpur, Maharashtra</h4>
+                                        <p class="village-sub" data-translate="phone_village">Village Ward: Kalmeshwar</p>
+                                    </div>
+                                </div>
+                                <div class="weather-brief">
+                                    <span class="temp">32°C</span>
+                                    <span class="weather-desc"><i class="fa-solid fa-cloud-sun"></i> <span data-translate="phone_weather_desc">Partly Cloudy</span></span>
+                                </div>
+                            </div>
+
+                            <div class="metric-grid-phone">
+                                <div class="metric-card-phone health">
+                                    <div class="metric-label" data-translate="health_score_lbl">Crop Health Score</div>
+                                    <div class="metric-value">85%</div>
+                                    <div class="health-indicator-bar"><div class="fill" style="width: 85%;"></div></div>
+                                </div>
+                                <div class="metric-card-phone risk" id="home-risk-card">
+                                    <div class="metric-label" data-translate="risk_level_lbl">Active Risk Level</div>
+                                    <div class="metric-value risk-med" id="home-risk-text" data-translate="risk_med">Medium</div>
+                                    <p class="risk-subtext" id="home-risk-subtext" data-translate="risk_stable_sub">Weather conditions stable</p>
+                                </div>
+                            </div>
+
+                            <div class="phone-menu-actions">
+                                <button class="action-btn-phone primary" id="btn-goto-scan">
+                                    <div class="btn-icon-wrapper"><i class="fa-solid fa-camera"></i></div>
+                                    <div class="btn-text-group">
+                                        <span class="btn-title" data-translate="btn_scan_title">Scan Crop Leaf</span>
+                                        <span class="btn-desc" data-translate="btn_scan_desc">Detect diseases using AI Camera</span>
+                                    </div>
+                                </button>
+                                
+                                <button class="action-btn-phone secondary" id="btn-goto-voice">
+                                    <div class="btn-icon-wrapper"><i class="fa-solid fa-microphone"></i></div>
+                                    <div class="btn-text-group">
+                                        <span class="btn-title" data-translate="btn_voice_title">Ask Voice Assistant</span>
+                                        <span class="btn-desc" data-translate="btn_voice_desc">Multilingual speech advisory</span>
+                                    </div>
+                                </button>
+
+                                <button class="action-btn-phone secondary" id="btn-goto-reports">
+                                    <div class="btn-icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+                                    <div class="btn-text-group">
+                                        <span class="btn-title" data-translate="btn_reports_title">View Hyper-Local Data</span>
+                                        <span class="btn-desc" data-translate="btn_reports_desc">Soil, moisture & NDVI reports</span>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <!-- Alert Banner -->
+                            <div class="alert-banner-home hidden" id="home-alert-banner">
+                                <div class="alert-banner-content">
+                                    <i class="fa-solid fa-triangle-exclamation warning-blink"></i>
+                                    <div>
+                                        <strong data-translate="critical_alert_title">CRITICAL ALERT ACTIVE</strong>
+                                        <p id="home-alert-banner-text" data-translate="storm_alert_banner">Heavy rain expected. Tap to view.</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </div>
+                        </div>
+
+                        <!-- 2. CROP IMAGE UPLOAD/SCAN SCREEN -->
+                        <div class="phone-screen-view" id="screen-scan">
+                            <div class="screen-header-back">
+                                <button class="back-btn" id="btn-scan-back"><i class="fa-solid fa-arrow-left"></i> <span data-translate="back_btn">Back</span></button>
+                                <h3 data-translate="scan_header">Crop Diagnosis</h3>
+                            </div>
+
+                            <div class="scan-camera-container">
+                                <video id="webcam-feed" autoplay playsinline class="hidden"></video>
+                                <canvas id="captured-canvas" class="hidden"></canvas>
+                                
+                                <div class="camera-placeholder" id="camera-placeholder">
+                                    <i class="fa-solid fa-leaf leaf-glow"></i>
+                                    <p data-translate="scan_ready_lbl">Ready to analyze crop leaf</p>
+                                    <span class="placeholder-tip" data-translate="scan_tip">Click below to upload, use webcam, or try a sample leaf.</span>
+                                </div>
+                                <div class="scan-laser hidden" id="scan-laser-line"></div>
+                            </div>
+
+                            <div class="sample-selection-area">
+                                <span class="label" data-translate="quick_test_lbl">Quick Test Leaves:</span>
+                                <div class="sample-leaves-row">
+                                    <button class="sample-leaf-btn" data-type="blight" title="Leaf Blight Sample">
+                                        <span class="color-dot blight"></span> <span data-translate="disease_blight_name">Leaf Blight</span>
+                                    </button>
+                                    <button class="sample-leaf-btn" data-type="rust" title="Rust Disease Sample">
+                                        <span class="color-dot rust"></span> <span data-translate="disease_rust_name">Rust</span>
+                                    </button>
+                                    <button class="sample-leaf-btn" data-type="healthy" title="Healthy Leaf Sample">
+                                        <span class="color-dot healthy"></span> <span data-translate="disease_healthy_name">Healthy Leaf</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="camera-controls">
+                                <button class="ctrl-btn-round" id="btn-toggle-camera">
+                                    <i class="fa-solid fa-camera-rotate"></i>
+                                    <span data-translate="camera_ctrl">Camera</span>
+                                </button>
+                                <button class="ctrl-btn-round primary" id="btn-analyze-leaf">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    <span data-translate="analyze_ctrl">Analyze Crop</span>
+                                </button>
+                                <button class="ctrl-btn-round" id="btn-upload-file">
+                                    <i class="fa-solid fa-file-image"></i>
+                                    <span data-translate="upload_ctrl">Upload</span>
+                                    <input type="file" id="leaf-file-input" accept="image/*" class="hidden-input">
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. AI DIAGNOSIS RESULT SCREEN -->
+                        <div class="phone-screen-view" id="screen-result">
+                            <div class="screen-header-back">
+                                <button class="back-btn" id="btn-result-back"><i class="fa-solid fa-arrow-left"></i> <span data-translate="home_btn">Home</span></button>
+                                <h3 data-translate="result_header">AI Diagnosis Result</h3>
+                            </div>
+
+                            <div class="result-details-card">
+                                <div class="result-header">
+                                    <i class="fa-solid fa-shield-virus virus-icon" id="result-icon"></i>
+                                    <div>
+                                        <h4 class="disease-title" id="result-disease">Leaf Blight Detected</h4>
+                                        <div class="confidence-badge"><span data-translate="confidence_lbl">Confidence:</span> <span id="result-confidence">92%</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="risk-bar-container">
+                                    <span class="risk-label"><span data-translate="risk_severity_lbl">Risk Severity:</span> <strong id="result-severity-text">HIGH</strong></span>
+                                    <div class="severity-bar"><div class="fill high" id="result-severity-fill" style="width: 90%;"></div></div>
+                                </div>
+
+                                <div class="advisory-box">
+                                    <h5><i class="fa-solid fa-circle-info"></i> <span data-translate="action_plan_lbl">Preventive Action Plan</span></h5>
+                                    <ul class="preventive-steps-list" id="result-advisory">
+                                        <!-- Advisory items -->
+                                    </ul>
+                                </div>
+
+                                <div class="fusion-data-sources">
+                                    <h5 data-translate="verification_lbl">Data Source Verification</h5>
+                                    <div class="source-tags">
+                                        <span class="source-tag"><i class="fa-solid fa-satellite"></i> Bhuvan GIS</span>
+                                        <span class="source-tag"><i class="fa-solid fa-temperature-quarter"></i> Sensors</span>
+                                        <span class="source-tag"><i class="fa-solid fa-brain"></i> Zero-Shot AI</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="action-btn-phone primary-glow" id="btn-result-ack">
+                                <i class="fa-solid fa-circle-check"></i> <span data-translate="save_ack_lbl">Save & Acknowledge Advisory</span>
+                            </button>
+                        </div>
+
+                        <!-- 4. VOICE ASSISTANT SCREEN -->
+                        <div class="phone-screen-view" id="screen-voice">
+                            <div class="screen-header-back">
+                                <button class="back-btn" id="btn-voice-back"><i class="fa-solid fa-arrow-left"></i> <span data-translate="home_btn">Home</span></button>
+                                <h3 data-translate="voice_header">Voice Assistant</h3>
+                            </div>
+
+                            <div class="voice-assistant-body">
+                                <div class="mic-wave-container">
+                                    <div class="voice-wave-ring" id="wave-ring-1"></div>
+                                    <div class="voice-wave-ring" id="wave-ring-2"></div>
+                                    <button class="mic-main-btn" id="btn-voice-mic">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </button>
+                                    <span class="mic-status-label" id="voice-status-text" data-translate="voice_status_tap">Tap Mic & Ask a Question</span>
+                                </div>
+
+                                <div class="speech-dialogue-box">
+                                    <div class="dialogue-scroll" id="dialogue-scroll-area">
+                                        <div class="dialogue-bubble ai">
+                                            <p data-translate="voice_welcome">Namaskar! Main aapka Gagan Krishi sahayak hoon. Hindi ya English mein kuch bhi poochiye (e.g., "Soybean leaf blight treatment", "Nagpur weather today")</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="suggested-queries">
+                                    <span class="label" data-translate="suggested_lbl">Suggested Questions:</span>
+                                    <div class="suggestions-grid">
+                                        <button class="suggest-chip" data-translate="suggest_1">Soybean leaf disease remedy</button>
+                                        <button class="suggest-chip" data-translate="suggest_2">Nagpur soil moisture</button>
+                                        <button class="suggest-chip" data-translate="suggest_3">Is rain expected today?</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. HYPER-LOCAL RISK ALERT SCREEN -->
+                        <div class="phone-screen-view" id="screen-alert">
+                            <div class="screen-header-back">
+                                <button class="back-btn" id="btn-alert-back"><i class="fa-solid fa-arrow-left"></i> <span data-translate="dismiss_btn">Dismiss</span></button>
+                                <h3 class="danger-title"><i class="fa-solid fa-triangle-exclamation animate-flash"></i> <span data-translate="risk_alert_header">Risk Alert</span></h3>
+                            </div>
+
+                            <div class="alert-details-card">
+                                <div class="alert-hero-icon alert-danger">
+                                    <i class="fa-solid fa-cloud-showers-heavy"></i>
+                                </div>
+                                <h4 id="alert-title" data-translate="storm_alert_title_text">Heavy Rain & Storm Alert</h4>
+                                <div class="alert-meta-row">
+                                    <span><i class="fa-solid fa-location-dot"></i> <span data-translate="nagpur_region">Nagpur Region</span></span>
+                                    <span class="severity-badge-high"><span data-translate="risk_lbl">Risk:</span> <strong data-translate="risk_crit">CRITICAL</strong></span>
+                                </div>
+                                
+                                <p class="alert-desc" id="alert-message" data-translate="storm_alert_desc_text">
+                                    IMD satellite radar forecasts extreme convective precipitation (+45mm/hr) within the next 2 hours. Soil water saturation levels are currently at 89%, causing high risk of root logging.
+                                </p>
+
+                                <div class="advisory-box alert-border">
+                                    <h5><i class="fa-solid fa-bolt"></i> <span data-translate="immediate_action_lbl">Immediate Action Plan</span></h5>
+                                    <ul class="preventive-steps-list" id="alert-steps">
+                                        <!-- Alert steps -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <button class="action-btn-phone danger-glow" id="btn-alert-acknowledge">
+                                <i class="fa-solid fa-check-double"></i> <span data-translate="ack_mute_lbl">Acknowledge & Mute</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="phone-bottom-nav">
+                        <button class="nav-item active" id="nav-home-btn">
+                            <i class="fa-solid fa-house"></i>
+                            <span data-translate="nav_home">Home</span>
+                        </button>
+                        <button class="nav-item" id="nav-scan-btn">
+                            <i class="fa-solid fa-camera"></i>
+                            <span data-translate="nav_diagnose">Diagnose</span>
+                        </button>
+                        <button class="nav-item" id="nav-voice-btn">
+                            <i class="fa-solid fa-headset"></i>
+                            <span data-translate="nav_voice">Voice AI</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Agri-Intelligence Web Application (4-5 Pages layout) -->
+        <section class="web-dashboard-section">
+            <div class="dashboard-card">
+                <div class="sidebar-layout-container">
+                    
+                    <!-- Sidebar Navigation (5 pages) -->
+                    <aside class="dashboard-sidebar">
+                        <div class="sidebar-brand">
+                            <i class="fa-solid fa-satellite-dish brand-glow"></i>
+                            <span data-translate="sidebar_brand_title">Gagan Intel</span>
+                        </div>
+                        <nav class="sidebar-menu">
+                            <button class="side-menu-item active" data-page="page-overview">
+                                <i class="fa-solid fa-house-chimney"></i>
+                                <span data-translate="menu_overview">Overview</span>
+                            </button>
+                            <button class="side-menu-item" data-page="page-gis">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span data-translate="menu_gis">Satellite GIS</span>
+                            </button>
+                            <button class="side-menu-item" data-page="page-charts">
+                                <i class="fa-solid fa-chart-area"></i>
+                                <span data-translate="menu_analytics">Analytics</span>
+                            </button>
+                            <button class="side-menu-item" data-page="page-control">
+                                <i class="fa-solid fa-sliders"></i>
+                                <span data-translate="menu_control">Control Room</span>
+                            </button>
+                            <button class="side-menu-item" data-page="page-schemes">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span data-translate="menu_schemes">Govt Schemes</span>
+                            </button>
+                        </nav>
+                        <div class="sidebar-status-tag">
+                            <span class="live-pulse"></span>
+                            <span data-translate="status_online">System: Online</span>
+                        </div>
+                    </aside>
+
+                    <!-- Page Content Viewer -->
+                    <div class="page-content-viewer">
+                        
+                        <!-- PAGE 1: OVERVIEW -->
+                        <div class="dashboard-page active" id="page-overview">
+                            <div class="page-header">
+                                <h2 data-translate="page_overview_title">Agri-Intelligence Overview</h2>
+                                <p class="page-subtitle" data-translate="page_overview_subtitle">Real-time indicators and space-to-farm solution analytics.</p>
+                            </div>
+                            
+                            <div class="overview-stats-grid">
+                                <div class="stat-card">
+                                    <div class="icon-box orange"><i class="fa-solid fa-bell"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-label" data-translate="stat_active_alerts">Active Warnings</span>
+                                        <h3 class="stat-value" id="stat-alerts-count">0</h3>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="icon-box green"><i class="fa-solid fa-satellite"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-label" data-translate="stat_avg_ndvi">Mean NDVI Index</span>
+                                        <h3 class="stat-value" id="stat-ndvi-mean">0.72</h3>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="icon-box blue"><i class="fa-solid fa-droplet"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-label" data-translate="stat_soil_moisture">Soil Saturation</span>
+                                        <h3 class="stat-value" id="stat-soil-moisture-val">72%</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="overview-abstract-card">
+                                <h3 data-translate="project_abstract_title">Project Abstract & Methodology</h3>
+                                <p data-translate="project_abstract_text">
+                                    This solution integrates real-time satellite imagery indicators (NDVI, NDWI, Thermal signatures) from the ISRO Bhuvan geospatial platform with hyper-local fields IoT sensors data (soil moisture, temperature, chemical NPK). Using zero-shot AI reasoning model (Llama-3 & Gemini APIs) and client-side computer vision leaf-based disease classification (YOLOv11), Gagan Tantra assists small farmers with early threat warning alerts, preventive actions, and multilingual audio advisories to reduce crop yield losses.
+                                </p>
+                            </div>
+
+                            <div class="team-credits-card">
+                                <h3 data-translate="team_credits_title">Gagan Tantra Team Profiles</h3>
+                                <div class="team-grid">
+                                    <div class="member-profile">
+                                        <div class="member-avatar"><i class="fa-solid fa-user-gear"></i></div>
+                                        <div class="member-details">
+                                            <strong>Pratik Bangadkar (Leader)</strong>
+                                            <span>City Premier College, Nagpur</span>
+                                        </div>
+                                    </div>
+                                    <div class="member-profile">
+                                        <div class="member-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                                        <div class="member-details">
+                                            <strong>Saurabh Kapse</strong>
+                                            <span>D.D. Bhoya, Mouda</span>
+                                        </div>
+                                    </div>
+                                    <div class="member-profile">
+                                        <div class="member-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                                        <div class="member-details">
+                                            <strong>Piyush Bhute</strong>
+                                            <span>City Premier College, Nagpur</span>
+                                        </div>
+                                    </div>
+                                    <div class="member-profile">
+                                        <div class="member-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                                        <div class="member-details">
+                                            <strong>Bhushan Pytode</strong>
+                                            <span>City Premier College, Nagpur</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PAGE 2: SATELLITE GIS -->
+                        <div class="dashboard-page" id="page-gis">
+                            <div class="page-header">
+                                <h2 data-translate="page_gis_title">ISRO Bhuvan Satellite GIS Viewer</h2>
+                                <p class="page-subtitle" data-translate="page_gis_subtitle">Geospatial grid index visualization for agricultural zones.</p>
+                            </div>
+                            
+                            <div class="gis-layout">
+                                <div class="map-container-box">
+                                    <div class="map-controls-overlay">
+                                        <span class="map-status-pill"><i class="fa-solid fa-circle-check"></i> <span data-translate="gis_connected">Bhuvan Portal Connected</span></span>
+                                        <div class="layer-selector">
+                                            <button class="layer-chip active" id="layer-ndvi" data-translate="layer_ndvi">NDVI (Vegetation)</button>
+                                            <button class="layer-chip" id="layer-moisture" data-translate="layer_moisture">Soil Moisture</button>
+                                            <button class="layer-chip" id="layer-thermal" data-translate="layer_thermal">Thermal Index</button>
+                                        </div>
+                                    </div>
+                                    <canvas id="gis-map-canvas"></canvas>
+                                    <div class="map-legend">
+                                        <span class="legend-title" data-translate="legend_title">Index Scale</span>
+                                        <div class="gradient-bar-legend ndvi"></div>
+                                        <div class="legend-labels">
+                                            <span data-translate="legend_min">0.0 (Stress)</span>
+                                            <span data-translate="legend_mid">0.5 (Moderate)</span>
+                                            <span data-translate="legend_max">1.0 (Healthy)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="gis-metadata-side">
+                                    <h3 data-translate="gis_analysis_header">Grid Diagnostics</h3>
+                                    <div class="meta-data-list">
+                                        <div class="meta-item">
+                                            <span class="lbl" data-translate="gis_lbl_coord">Coordinate Grid</span>
+                                            <span class="val">21.1458° N, 79.0882° E</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="lbl" data-translate="gis_lbl_crop">Crop Context</span>
+                                            <span class="val" data-translate="soybean_cotton">Soybean/Cotton</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="lbl" data-translate="gis_lbl_ndvi">Average NDVI</span>
+                                            <span class="val text-good" id="avg-ndvi-val">0.72</span>
+                                        </div>
+                                        <div class="meta-item">
+                                            <span class="lbl" data-translate="gis_lbl_pass">Last Satellite Pass</span>
+                                            <span class="val" data-translate="pass_date">July 07, 2026</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="map-timeline-control">
+                                        <div class="timeline-header">
+                                            <label for="map-date-slider"><i class="fa-solid fa-clock"></i> <span data-translate="timeline_lbl">Satellite History</span></label>
+                                            <span class="val" id="timeline-date-label">Today</span>
+                                        </div>
+                                        <input type="range" id="map-date-slider" min="0" max="6" value="6" step="1" class="custom-slider">
+                                        <div class="slider-ticks">
+                                            <span>Jun 1</span>
+                                            <span>Jun 15</span>
+                                            <span>Jul 1</span>
+                                            <span data-translate="today_tick">Today</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="gis-insight-alert">
+                                        <div class="icon"><i class="fa-solid fa-robot"></i></div>
+                                        <div class="text" data-translate="gis_ai_insight">
+                                            <strong>AI Geospatial Insight:</strong> Vegetation density is stable. High moisture saturation spotted in low drainage zones requires immediate drainage monitoring.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PAGE 3: SENSOR ANALYTICS -->
+                        <div class="dashboard-page" id="page-charts">
+                            <div class="page-header">
+                                <h2 data-translate="page_charts_title">Telemetry Sensor Analytics</h2>
+                                <p class="page-subtitle" data-translate="page_charts_subtitle">Real-time IoT sensors node logs and predictions.</p>
+                            </div>
+                            
+                            <div class="charts-layout">
+                                <div class="chart-wrapper">
+                                    <h3 data-translate="moisture_temp_chart_title">Soil Moisture & Temperature Trends</h3>
+                                    <p class="chart-subtitle" data-translate="moisture_temp_chart_subtitle">Hyper-local readings combined with rainfall forecast.</p>
+                                    <div class="chart-canvas-container">
+                                        <canvas id="chart-moisture-temp"></canvas>
+                                    </div>
+                                </div>
+                                <div class="chart-wrapper">
+                                    <h3 data-translate="npk_chart_title">NPK Macronutrients Concentration (PPM)</h3>
+                                    <p class="chart-subtitle" data-translate="npk_chart_subtitle">Spectroscopic soil analysis outputs.</p>
+                                    <div class="chart-canvas-container">
+                                        <canvas id="chart-npk"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dashboard-sensor-status-bar">
+                                <div class="sensor-badge online">
+                                    <span class="dot"></span> <span data-translate="sensor_1_lbl">IoT Node 1 (North Field) - Online</span>
+                                </div>
+                                <div class="sensor-badge online">
+                                    <span class="dot"></span> <span data-translate="sensor_2_lbl">IoT Node 2 (South Field) - Online</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PAGE 4: CONTROL ROOM -->
+                        <div class="dashboard-page" id="page-control">
+                            <div class="page-header">
+                                <h2 data-translate="page_control_title">Agri-Intelligence Control Room</h2>
+                                <p class="page-subtitle" data-translate="page_control_subtitle">Inject environmental anomalies and calibrate fusion stack.</p>
+                            </div>
+                            
+                            <div class="controller-grid">
+                                <div class="control-card">
+                                    <h3 data-translate="anomaly_injector_title"><i class="fa-solid fa-bolt"></i> Risk Alert Injector</h3>
+                                    <p class="card-desc" data-translate="anomaly_injector_desc">Simulate environmental anomalies to push warnings directly to the Farmer Mobile Client App.</p>
+                                    
+                                    <div class="control-actions-list">
+                                        <div class="control-item">
+                                            <div class="control-label-group">
+                                                <strong data-translate="storm_trigger_title">Convective Rainfall (Storm)</strong>
+                                                <span data-translate="storm_trigger_desc">Simulates heavy downpour alert & saturated soil logs</span>
+                                            </div>
+                                            <button class="trigger-alert-btn" id="btn-trigger-storm" data-translate="trigger_btn">Trigger Alert</button>
+                                        </div>
+
+                                        <div class="control-item">
+                                            <div class="control-label-group">
+                                                <strong data-translate="drought_trigger_title">Extreme Heat & Drought</strong>
+                                                <span data-translate="drought_trigger_desc">Simulates moisture depletion & dry soil stress warnings</span>
+                                            </div>
+                                            <button class="trigger-alert-btn" id="btn-trigger-drought" data-translate="trigger_btn">Trigger Alert</button>
+                                        </div>
+
+                                        <div class="control-item">
+                                            <div class="control-label-group">
+                                                <strong data-translate="pest_trigger_title">Locust Outbreak Warning</strong>
+                                                <span data-translate="pest_trigger_desc">Simulates swarm movements reports based on visual AI data</span>
+                                            </div>
+                                            <button class="trigger-alert-btn" id="btn-trigger-pests" data-translate="trigger_btn">Trigger Alert</button>
+                                        </div>
+                                        
+                                        <div class="control-item">
+                                            <div class="control-label-group text-muted">
+                                                <strong data-translate="clear_trigger_title">Clear All Active Alerts</strong>
+                                                <span data-translate="clear_trigger_desc">Restores the system to normal operations</span>
+                                            </div>
+                                            <button class="clear-alert-btn" id="btn-clear-alerts" data-translate="clear_btn">Clear Alerts</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="control-card">
+                                    <h3 data-translate="hyperparameters_title"><i class="fa-solid fa-network-wired"></i> Zero-Shot AI Tuning</h3>
+                                    <p class="card-desc" data-translate="hyperparameters_desc">Calibrate neural models and confidence parameters.</p>
+                                    
+                                    <div class="hyperparameter-sliders">
+                                        <div class="slider-group">
+                                            <div class="slider-labels">
+                                                <span data-translate="model_sensitivity_lbl">Decision Sensitivity</span>
+                                                <span class="val" id="val-sensitivity">0.75</span>
+                                            </div>
+                                            <input type="range" class="custom-slider" id="slide-sensitivity" min="0.5" max="0.99" step="0.05" value="0.75">
+                                        </div>
+                                        
+                                        <div class="slider-group">
+                                            <div class="slider-labels">
+                                                <span data-translate="model_cutoff_lbl">Confidence Threshold</span>
+                                                <span class="val" id="val-cutoff">85%</span>
+                                            </div>
+                                            <input type="range" class="custom-slider" id="slide-cutoff" min="50" max="95" step="5" value="85">
+                                        </div>
+
+                                        <div class="slider-group">
+                                            <div class="slider-labels">
+                                                <span data-translate="model_temp_lbl">LLM Creativity Temperature</span>
+                                                <span class="val" id="val-temperature">0.2</span>
+                                            </div>
+                                            <input type="range" class="custom-slider" id="slide-temperature" min="0.0" max="1.0" step="0.1" value="0.2">
+                                        </div>
+                                    </div>
+
+                                    <div class="system-status-indicator">
+                                        <h4 data-translate="fusion_status_lbl">Integrated Stack Status</h4>
+                                        <div class="status-indicator-row">
+                                            <span class="tag green"><i class="fa-solid fa-server"></i> FastAPI: OK</span>
+                                            <span class="tag green"><i class="fa-solid fa-brain"></i> Llama 3: OK</span>
+                                            <span class="tag green"><i class="fa-solid fa-globe"></i> Bhuvan: OK</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PAGE 5: GOVT SCHEMES -->
+                        <div class="dashboard-page" id="page-schemes">
+                            <div class="page-header">
+                                <h2 data-translate="page_schemes_title">Pradhan Mantri Krishi Schemes</h2>
+                                <p class="page-subtitle" data-translate="page_schemes_subtitle">Centralized government policies, financial support, and crop insurance search.</p>
+                            </div>
+                            
+                            <div class="schemes-layout">
+                                <div class="schemes-filter-bar">
+                                    <div class="search-box">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <input type="text" id="scheme-search-input" placeholder="Search schemes by crop, state or keyword...">
+                                    </div>
+                                    <div class="filter-chips">
+                                        <button class="filter-chip active" data-filter="all" data-translate="chip_all">All Schemes</button>
+                                        <button class="filter-chip" data-filter="insurance" data-translate="chip_insurance">Crop Insurance</button>
+                                        <button class="filter-chip" data-filter="subsidy" data-translate="chip_subsidy">Subsidies & Benefits</button>
+                                        <button class="filter-chip" data-filter="irrigation" data-translate="chip_irrigation">Irrigation & Soil</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="schemes-grid" id="schemes-container">
+                                    <!-- Dynamic elements from app.js -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Technical and Project Footer -->
+    <footer class="system-footer">
+        <div class="footer-content">
+            <div class="credits-column">
+                <h4 data-translate="footer_team_header">Gagan Tantra Team Members</h4>
+                <ul class="credits-list">
+                    <li><strong>Pratik Bangadkar</strong> (<span data-translate="leader_role">Leader</span>) - City Premier College</li>
+                    <li><strong>Saurabh Kapse</strong> - D.D.Bhoya Mouda</li>
+                    <li><strong>Piyush Bhute</strong> - City Premier College</li>
+                    <li><strong>Bhushan Pytode</strong> - City Premier College</li>
+                </ul>
+            </div>
+            <div class="stack-column">
+                <h4 data-translate="footer_tech_header">Agri-Intelligence Technology Stack</h4>
+                <p><strong>Mobile Front-end:</strong> Flutter (Dart) &nbsp;|&nbsp; <strong>Web Dashboard:</strong> React.js, HTML5, CSS3</p>
+                <p><strong>Intelligence:</strong> OpenCV, YOLOv11, PyTorch, Llama-3, Gemini Pro API, LangChain</p>
+                <p><strong>GIS / Space Data:</strong> ISRO Bhuvan platform, Google Earth Engine &nbsp;|&nbsp; <strong>Backend:</strong> Python, FastAPI, PostgreSQL</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-translate="footer_copyright">&copy; 2026 Team Gagan Tantra. Built for Bharatiya Antariksh Hackathon 2026.</p>
+        </div>
+    </footer>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
